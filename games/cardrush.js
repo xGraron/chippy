@@ -31,15 +31,14 @@ async function main(interaction, bet, userStats, UID)
 
 async function game(interaction, bet, userStats, UID, round, xp_rew)
 {
-	var	drawn 	= await ch.draw(UID)
-	var played 	= false
-	var force 	= false
-	var cashout = true
-	var reward	= (bet * 2) + (bet * round)
-
-	let initial;
-	let repeat;
-	let remaining;
+	let chosen 		= 0
+	let final 		= 0
+	let	drawn 		= await ch.draw(UID)
+	let played 		= false
+	let force 		= false
+	let cashout 	= true
+	let reward		= (bet * 2) + (bet * round)
+	let remaining	= Number
  		
 	const card		= drawn.card
 	const emoji     = drawn.emoji
@@ -66,7 +65,7 @@ async function game(interaction, bet, userStats, UID, round, xp_rew)
 	.setTitle("High or Low")
 	.setDescription(`1. Card: ${emoji} \n2. Card: ${secretcard}`)
 
-	initial = await interaction.editReply({ embeds: [embed], components:[row] })
+	let initial = await interaction.editReply({ embeds: [embed], components:[row] })
 
 	const press = await new Promise(resolve =>
 	{
@@ -122,9 +121,6 @@ async function game(interaction, bet, userStats, UID, round, xp_rew)
 	const dealer_emoji  = dealer_drawn.emoji
 	const dealer_points	= values[dealer_card] || dealer_card
 	remaining			= dealer_drawn.remaining
-
-	var chosen 	= 0
-	var final 	= 0
 
 	if(press.customId === "b_low")		chosen = 1
 	if(press.customId === "b_equal")	chosen = 2

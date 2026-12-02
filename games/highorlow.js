@@ -23,10 +23,8 @@ async function main(interaction, bet, userStats, UID)
 
 	if(!deck.success) return eh.error(interaction, deck.reason)
 
-	var	drawn 	= await ch.draw(UID)
-	var played 	= false
-
-	let initial;
+	let	drawn 	= await ch.draw(UID)
+	let played 	= false
  		
 	const card		= drawn.card
 	const emoji     = drawn.emoji
@@ -52,7 +50,7 @@ async function main(interaction, bet, userStats, UID)
 	.setTitle("High or Low")
 	.setDescription(`1. Card: **${emoji}** \n2. Card: **${secretcard}**`)
 
-	initial = await interaction.editReply({ embeds: [embed], components: [row] })
+	let initial = await interaction.editReply({ embeds: [embed], components: [row] })
 	
 	const press = await new Promise(resolve =>
 	{
@@ -103,10 +101,10 @@ async function main(interaction, bet, userStats, UID)
 	const dealer_emoji  = dealer_drawn.emoji
 	const dealer_points	= values[dealer_card] || dealer_card
 
-	var reward	= Math.floor(bet / 2) + bet
-	var xp_rew	= Math.floor(bet / 7)
-	var chosen 	= 0
-	var final 	= 0
+	let reward	= Math.floor(bet / 2) + bet
+	let xp_rew	= Math.floor(bet / 7)
+	let chosen 	= 0
+	let final 	= 0
 
 	if		(press.customId === "b_low")	chosen = 1
 	else if	(press.customId === "b_equal")	chosen = 2
