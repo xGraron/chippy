@@ -15,9 +15,9 @@ const gif		= ah.gif("coins")
 
 async function main(interaction, bet, userStats, UID)
 {
-    var foot	= "Which side will it land on?"
-    var chosen  = 0
-    var reward  = 0
+    let foot	= "Which side will it land on?"
+    let chosen  = 0
+    let reward  = 0
 
     const embed = new EmbedBuilder()
     .setTitle("Coinflip")

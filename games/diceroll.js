@@ -13,10 +13,11 @@ const emojis    = ah.dice()
 
 async function main(interaction, bet, userStats, UID)
 {
-    var chosen  = 0
-    var reward  = 0
-    var buttons = []
-    var chosen  = {}
+    let chosen  = 0
+    let reward  = 0
+
+    const buttons = []
+    const chosen  = {}
 
     const embed = new EmbedBuilder()
     .setTitle("Roll the Dice")
