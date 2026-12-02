@@ -50,7 +50,7 @@ async function main(interaction, bet, userStats, UID)
 	.setTitle("High or Low")
 	.setDescription(`1. Card: **${emoji}** \n2. Card: **${secretcard}**`)
 
-	initial = await interaction.editReply({ embeds: [embed], components: [row] })
+	let initial = await interaction.editReply({ embeds: [embed], components: [row] })
 	
 	const press = await new Promise(resolve =>
 	{
