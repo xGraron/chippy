@@ -89,6 +89,22 @@ module.exports =
 			.setRequired(false)
 		)
 	)
+	.addSubcommand(subcommand => subcommand
+		.setName("number")
+		.setDescription("99 Numbers but 100 aint one")
+		.addIntegerOption(option => option
+			.setName("number")
+			.setDescription("Your lucky number")
+			.setRequired(true)
+			.setMaxValue(99)
+			.setMinValue(1)
+		)
+		.addIntegerOption(option => option
+			.setName("bet")
+			.setDescription("Your bet")
+			.setRequired(false)
+		)
+	)
 	.addSubcommandGroup(group => group
 		.setName("poker")
 		.setDescription("Different kinds of poker")
