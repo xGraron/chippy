@@ -62,6 +62,7 @@
 13: Crash
 14: Rage
 15: Limbo
+16: Lucky Numbers
 
 #Commands
 Explanation: Commands relating to
