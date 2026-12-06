@@ -89,6 +89,22 @@ module.exports =
 			.setRequired(false)
 		)
 	)
+	.addSubcommand(subcommand => subcommand
+		.setName("number")
+		.setDescription("99 Numbers but 100 aint one")
+		.addIntegerOption(option => option
+			.setName("number")
+			.setDescription("Your lucky number")
+			.setRequired(true)
+			.setMaxValue(99)
+			.setMinValue(1)
+		)
+		.addIntegerOption(option => option
+			.setName("bet")
+			.setDescription("Your bet")
+			.setRequired(false)
+		)
+	)
 	.addSubcommandGroup(group => group
 		.setName("poker")
 		.setDescription("Different kinds of poker")
@@ -188,7 +204,7 @@ module.exports =
 		let 		bet = interaction.options.getInteger('bet') || 50
 		if(bet < 0)	bet = 50 		
 
-		const chosen		= interaction.options.getString("fields") || interaction.options.getString("horse") || "none"
+		const chosen		= interaction.options.getString("fields") || interaction.options.getString("horse") || interaction.options.getInteger('number') || "none"
 		const group			= interaction.options.getSubcommandGroup()
 		const subcommand 	= interaction.options.getSubcommand();
 		const UID			= interaction.user.id

@@ -20,6 +20,7 @@ const available =
     13: "Crash",
     14: "Rage",
     15: "Limbo",
+	16: "Lucky Number",
 }
 
 module.exports =
