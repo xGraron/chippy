@@ -39,6 +39,8 @@ module.exports =
 			.setName("bet")
 			.setDescription("Your bet")
 			.setRequired(false)
+			.setMaxValue(1000)
+			.setMinValue(1)
 		)
 	)
 	.addSubcommand(subcommand => subcommand
@@ -48,6 +50,8 @@ module.exports =
 			.setName("bet")
 			.setDescription("Your bet")
 			.setRequired(false)
+			.setMaxValue(1000)
+			.setMinValue(1)
 		)
 	)
 	.addSubcommand(subcommand => subcommand
@@ -57,6 +61,8 @@ module.exports =
 			.setName("bet")
 			.setDescription("Your bet")
 			.setRequired(false)
+			.setMaxValue(1000)
+			.setMinValue(1)
 		)
 	)
 	.addSubcommand(subcommand => subcommand
@@ -72,6 +78,8 @@ module.exports =
 			.setName("bet")
 			.setDescription("Your bet")
 			.setRequired(false)
+			.setMaxValue(1000)
+			.setMinValue(1)
 		)
 	)
 	.addSubcommand(subcommand => subcommand
@@ -87,6 +95,8 @@ module.exports =
 			.setName("bet")
 			.setDescription("Your bet")
 			.setRequired(false)
+			.setMaxValue(1000)
+			.setMinValue(1)
 		)
 	)
 	.addSubcommand(subcommand => subcommand
@@ -103,6 +113,8 @@ module.exports =
 			.setName("bet")
 			.setDescription("Your bet")
 			.setRequired(false)
+			.setMaxValue(1000)
+			.setMinValue(1)
 		)
 	)
 	.addSubcommandGroup(group => group
@@ -115,6 +127,8 @@ module.exports =
 				.setName("bet")
 				.setDescription("Your bet")
 				.setRequired(false)
+				.setMaxValue(1000)
+				.setMinValue(1)
 			)
 		)
 		.addSubcommand(subcommand => subcommand
@@ -124,6 +138,8 @@ module.exports =
 				.setName("bet")
 				.setDescription("Your bet")
 				.setRequired(false)
+				.setMaxValue(1000)
+				.setMinValue(1)
 			)
 		)
 		.addSubcommand(subcommand => subcommand
@@ -133,6 +149,8 @@ module.exports =
 				.setName("bet")
 				.setDescription("Your bet")
 				.setRequired(false)
+				.setMaxValue(1000)
+				.setMinValue(1)
 			)
 		)
 		.addSubcommand(subcommand => subcommand
@@ -142,6 +160,8 @@ module.exports =
 				.setName("bet")
 				.setDescription("Your bet")
 				.setRequired(false)
+				.setMaxValue(1000)
+				.setMinValue(1)
 			)
 		)
 	)
@@ -152,6 +172,8 @@ module.exports =
 			.setName("bet")
 			.setDescription("Your bet")
 			.setRequired(false)
+			.setMaxValue(1000)
+			.setMinValue(1)
 		)
 	)
 	.addSubcommand(subcommand => subcommand
@@ -161,6 +183,8 @@ module.exports =
 			.setName("bet")
 			.setDescription("Your bet")
 			.setRequired(false)
+			.setMaxValue(1000)
+			.setMinValue(1)
 		)
 	)
 	.addSubcommand(subcommand => subcommand
@@ -201,9 +225,7 @@ module.exports =
 	{
 		await interaction.deferReply()
 
-		let 		bet = interaction.options.getInteger('bet') || 50
-		if(bet < 0)	bet = 50 		
-
+		const bet 			= interaction.options.getInteger('bet') || 50
 		const chosen		= interaction.options.getString("fields") || interaction.options.getString("horse") || interaction.options.getInteger('number') || "none"
 		const group			= interaction.options.getSubcommandGroup()
 		const subcommand 	= interaction.options.getSubcommand();
@@ -217,7 +239,6 @@ module.exports =
 		if(!userStats.active_game)
 		{			
 			if(bet > userStats.chips) 	{ return eh.error(interaction, "You don't have enough chips!") }
-			if(bet > 1000)				{ return eh.error(interaction, "You can only bet up to 1.000 chips!") }
 
 			userStats.active_game 	= true
 			userStats.chips 		= userStats.chips - bet
