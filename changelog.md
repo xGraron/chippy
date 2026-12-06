@@ -1,1 +1,2 @@
-- fixed user being able to play game and challenge simultaneously 
+- bet validation
+- New game "Lucky number"
