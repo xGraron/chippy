@@ -13,7 +13,6 @@ const emojis    = ah.dice()
 
 async function main(interaction, bet, userStats, UID)
 {
-    let chosen  = 0
     let reward  = 0
 
     const buttons = []
