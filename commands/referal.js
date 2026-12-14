@@ -30,6 +30,7 @@ module.exports =
         const code   = interaction.options.getString('code')
         const codes = jsonfile.readFileSync("database/codes.json")
 
+        if(code === "toString")     return interaction.editReply("Referal code does not exist")
         if(code === "constructor")  return interaction.editReply("Referal code does not exist")
         if(!(code in codes))        return interaction.editReply("Referal code does not exist")
         if(userStats.referred)      return interaction.editReply("You've already redeemed a code")
