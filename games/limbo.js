@@ -12,7 +12,7 @@ const random 	= new Random()
 
 async function main(interaction, bet, userStats, UID)
 {
-    let mult    = random.integer(20, 100) / 10
+    let mult    = random.integer(11, 100) / 10
     let guess 	= 1
 	let reward 	= 0
 
