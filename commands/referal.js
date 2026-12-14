@@ -30,8 +30,9 @@ module.exports =
         const code   = interaction.options.getString('code')
         const codes = jsonfile.readFileSync("database/codes.json")
 
-        if(!(code in codes))    return interaction.editReply("Referal code does not exist")
-        if(userStats.referred)  return interaction.editReply("You've already redeemed a code")
+        if(code === "constructor")  return interaction.editReply("Referal code does not exist")
+        if(!(code in codes))        return interaction.editReply("Referal code does not exist")
+        if(userStats.referred)      return interaction.editReply("You've already redeemed a code")
 
         userStats.chips         += Number(codes[code])
         userStats["referred"]   = true
