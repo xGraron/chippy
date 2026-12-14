@@ -59,7 +59,7 @@ async function main(interaction, bet, userStats, UID, chosen)
         })
     })
 
-	higher.setDisabled(true)
+	high.setDisabled(true)
 	lower.setDisabled(true)
 
 	if(!press)

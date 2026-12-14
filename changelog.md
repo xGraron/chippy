@@ -1,3 +1,0 @@
-- bet validation
-- fixed a bug with /referal
-- New game "Lucky number"
