@@ -50,7 +50,9 @@ async function main(interaction, bet, userStats, UID)
             else if(random.bool(0.3))   mult -= random.integer(1, 10) / 10
             else                        mult += random.integer(1, 10) / 10
 
-            if(mult <= 0) return collector.stop("lost")
+            if(mult <= 0)
+				return collector.stop("lost")
+
             else
             {
                 embed.setDescription(`Current multiplier: **${mult}** \n-# You get 30s to play`)
@@ -61,7 +63,7 @@ async function main(interaction, bet, userStats, UID)
 
 		collector.on("end", (collected, reason) =>
 		{
-            reward = Math.floor(bet * mult)
+            if(mult >= 0) reward = Math.floor(bet * mult)
 
             if(reason === "out") 	embed.setDescription(`Cashed out with **x${mult}** and won ${reward}`).setColor(colors.green)
             else					embed.setDescription(`You got to greedy and got nothing`).setColor(colors.red)
