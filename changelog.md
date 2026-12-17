@@ -1,1 +1,2 @@
 - fixed diceroll being broken
+- fixed crash being able to go negative
