@@ -1,2 +1,3 @@
 - fixed diceroll being broken
 - fixed crash being able to go negative
+- fixed potention security issue
