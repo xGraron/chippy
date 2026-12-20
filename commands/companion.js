@@ -106,7 +106,7 @@ module.exports =
             .setButtonAccessory(save)
         )
 
-        const initial = await interaction.editReply({ components: [container, row], files: [image], flags: MessageFlags.IsComponentsV2 })
+        const initial = await interaction.editReply({ components: [container, row], files: [image], flags: MessageFlags.IsComponentsV2, allowedMentions: { parse: []} })
 
         const press = await new Promise(resolve =>
         {
@@ -144,7 +144,7 @@ module.exports =
                     .setButtonAccessory(save)
                 )
 
-                interaction.editReply({ components: [container, row], files: [image], flags: MessageFlags.IsComponentsV2 })
+                interaction.editReply({ components: [container, row], files: [image], flags: MessageFlags.IsComponentsV2, allowedMentions: { parse: []} })
             })
 
             collector.on("end", (collected, reason) =>
@@ -168,7 +168,7 @@ module.exports =
                     .setButtonAccessory(save)
                 )
 
-                interaction.editReply({ components: [container, row], files: [image], flags: MessageFlags.IsComponentsV2 })
+                interaction.editReply({ components: [container, row], files: [image], flags: MessageFlags.IsComponentsV2, allowedMentions: { parse: []} })
 
                 resolved = true
                 resolve(null)
